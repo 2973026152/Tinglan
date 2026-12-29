@@ -1,0 +1,28 @@
+name: Attach verified Q8 models
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Fetch and verify public GGUF files
+        run: |
+          set -eu
+          for file in qwen-tokenizer-12hz-Q8_0.gguf qwen-talker-1.7b-base-Q8_0.gguf; do
+            curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location --retry 2 --output "$file" "https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/main/$file?download=true"
+          done
+          echo "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94  qwen-tokenizer-12hz-Q8_0.gguf" | sha256sum -c -
+          echo "4b9a33a236908dd9435a42f7a396e38038329d053b704342a6413c08544c4fda  qwen-talker-1.7b-base-Q8_0.gguf" | sha256sum -c -
+      - name: Attach missing files to v4.5.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          for file in qwen-tokenizer-12hz-Q8_0.gguf qwen-talker-1.7b-base-Q8_0.gguf; do
+            if ! gh release view v4.5.0 --json assets --jq '.assets[].digest' | grep -Fxq "sha256:$(sha256sum "$file" | cut -d' ' -f1)"; then
+              gh release upload v4.5.0 "$file"
+            fi
+          done
