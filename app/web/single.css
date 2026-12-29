@@ -1,0 +1,16 @@
+.modebar,.soloTitle,.sFooter{display:flex;align-items:center;gap:8px;padding:13px 20px;flex-wrap:wrap}
+.modebar{border-bottom:1px solid var(--line);min-height:60px}.modebar button{font-size:13px}
+.soloTitle{padding-block:12px}.soloTitle h2{font-size:17px}.soloTitle input{width:48%;font-weight:600}
+#sBody{flex:1;min-height:112px;width:calc(100% - 40px);margin:0 20px;padding:15px 18px;font-size:var(--size);line-height:1.88;resize:none;border-radius:13px}
+#sBody:read-only{background:#fbfbfe}.partList{height:clamp(88px,17vh,205px);padding:0 20px}.partList button{justify-content:flex-start;gap:14px;text-align:left;font-size:13px}.partList button b{font-size:12px;color:var(--sub)}
+.sFooter{border-top:1px solid var(--line);margin-top:7px}.sFooter label{font-size:13px}
+.soloPanel fieldset{border:0;min-width:0;padding:0;margin:0}.soloPanel .voice{margin-top:16px}.soloPanel .field{margin:13px 0 0;gap:6px}.soloPanel .spread{margin-top:15px;border-top:1px solid var(--line);padding-top:11px}.soloPanel p{margin:7px 0}.soloPanel>.wide{margin-top:10px}.soloPanel select,.soloPanel input{max-width:100%}
+.soloPair{display:grid;grid-template-columns:1fr 1.35fr;gap:9px}.soloPair label{min-width:0}.soloPair select{padding-inline:5px}
+.sbuttons{margin:14px 0 8px;flex-wrap:wrap}.tuneSelect{margin-top:15px}.tuneSelect select{flex:1;min-width:0}.tune h3{margin-top:22px}
+.knob{display:grid;align-items:center;grid-template-columns:94px 1fr 77px;gap:10px;margin:12px 0}.knob input{min-width:0;width:100%}
+.tune .sbuttons label{font-size:13px;gap:6px}.tune .card{align-self:start}.tune .soloPanel textarea{margin-top:15px;min-height:92px;line-height:1.75}.taskList{max-height:43vh;overflow-wrap:anywhere}.taskList button{white-space:normal;text-align:left;justify-content:flex-start;width:100%;word-break:break-all}.taskList .clipBtn{padding-block:10px}
+#nav .navitem{flex:none}#nav .machine{margin-top:5px}#player .transport #playing b{max-width:70%}
+@media(max-height:810px){.modebar,.sFooter,.soloTitle{padding-block:8px}.modebar{min-height:48px}#nav .navitem{min-height:32px;padding-block:5px}#nav .cover{height:90px;min-height:85px}.soloPanel .field{margin-top:9px}}
+@media(max-width:1190px){.modebar{gap:3px;padding-inline:12px}.modebar button{padding-inline:7px}.sFooter,.soloTitle{padding-inline:13px}.tune{gap:12px}.tune .pad{padding:15px}.knob{grid-template-columns:88px 1fr 69px}}
+#workspace{grid-template-columns:minmax(0,1fr)}.solo .partList .wide{max-width:100%}#inspector.soloPanel{position:static;display:block;box-shadow:none;min-width:242px;max-width:36%}
+@media(max-width:1100px){.modebar{gap:3px}.modebar button{font-size:12px;padding-inline:5px}.soloTitle{flex-wrap:wrap}.solo .sFooter{gap:5px}.solo .sFooter button{padding-inline:7px}}

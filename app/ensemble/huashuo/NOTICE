@@ -1,0 +1,34 @@
+话说 Huashuo
+Copyright 2026 wixette
+
+The source code is licensed under the Apache License 2.0 (LICENSE). The repository also
+contains the following, under their own terms:
+
+- src/huashuo/covers/NotoSerifSC-Bold.ttf
+  Noto Serif SC Bold, Copyright 2012 Google Inc. SIL Open Font License 1.1
+  (src/huashuo/covers/OFL.txt).
+
+- src/huashuo/covers/template-1.png ... template-4.png
+  The cover templates, Copyright 2026 wixette. CC BY-NC-ND 4.0, with
+  permission to embed generated covers in the audiobooks huashuo makes
+  (src/huashuo/covers/LICENSE-templates.txt).
+
+- docs/assets/huashuo-logo-black.png, huashuo-logo-white.png
+  The Huashuo logos, Copyright 2026 wixette. CC BY-NC-ND 4.0
+  (docs/assets/LICENSE.txt).
+
+- src/huashuo/voices/
+  The voice library: speaker vectors extracted from voices designed from text
+  descriptions with Qwen3-TTS (Apache-2.0). No real person's voice was recorded or
+  cloned. Released under Apache-2.0 with the code.
+
+- examples/fish/
+  一条被洗澡水拍死的鱼 by 半轻人, CC BY-NC-ND 4.0, with the author's permission to make
+  and share audio with huashuo for testing and demonstration (examples/fish/LICENSE).
+
+- examples/ad/
+  广告 by 半轻人, CC BY-NC-ND 4.0, with the same permission (examples/ad/LICENSE).
+
+Huashuo calls ffmpeg as a separate program; it does not include or link it. Its design
+learned from prakharsr/audiobook-creator and landandan's Chinese fork of it (GPL-3.0);
+no code or prompts were copied from them.
